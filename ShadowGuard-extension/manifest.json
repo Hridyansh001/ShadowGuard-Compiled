@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "ShadowGuard(Local)",
+  "version": "2.0",
+  "description": "Real-time AI prompt security scanner — blocks sensitive data before it leaves your browser.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://gemini.google.com/*",
+    "https://chatgpt.com/*",
+    "http://localhost:8080/*",
+    "https://shadowguard-backend-final.onrender.com/*",
+    "https://claude.ai/*",
+    "https://github.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://gemini.google.com/*",
+        "https://claude.ai/*",
+        "https://github.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+    
+    }
+  }
